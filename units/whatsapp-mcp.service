@@ -1,0 +1,18 @@
+[Unit]
+Description=WhatsApp MCP Streamable HTTP
+Wants=whatsapp-bridge.service
+After=whatsapp-bridge.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/mcp-server/whatsapp-mcp/whatsapp-mcp-server
+ExecStart=/home/admin/mcp-server/whatsapp-mcp/whatsapp-mcp-server/.venv/bin/python main.py --transport streamable-http --host 127.0.0.1 --port 8765
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

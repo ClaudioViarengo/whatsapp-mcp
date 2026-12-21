@@ -1,0 +1,18 @@
+[project]
+name = "whatsapp-mcp-server"
+version = "0.4.0"
+description = "Client-independent WhatsApp MCP server over stdio, Streamable HTTP and SSE"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp>=1.26,<2",
+    "requests>=2.32.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.25"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]

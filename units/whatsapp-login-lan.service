@@ -1,0 +1,19 @@
+[Unit]
+Description=WhatsApp pairing page over HTTPS
+Wants=network-online.target whatsapp-bridge.service
+After=network-online.target whatsapp-bridge.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/mcp-server/whatsapp-mcp
+EnvironmentFile=/home/admin/mcp-server/whatsapp-mcp/lan/login.env
+ExecStart=/home/admin/mcp-server/whatsapp-mcp/whatsapp-mcp-server/.venv/bin/python deploy/login.py
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

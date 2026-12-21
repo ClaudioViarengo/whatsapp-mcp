@@ -1,0 +1,19 @@
+[Unit]
+Description=WhatsApp MCP authenticated LAN backend
+Wants=whatsapp-bridge.service
+After=whatsapp-bridge.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/mcp-server/whatsapp-mcp/whatsapp-mcp-server
+EnvironmentFile=/home/admin/mcp-server/whatsapp-mcp/lan/access.env
+ExecStart=/home/admin/mcp-server/whatsapp-mcp/whatsapp-mcp-server/.venv/bin/python main.py --transport streamable-http --host 127.0.0.1 --port 8766 --allowed-host 192.168.5.100:8765 --allowed-origin https://192.168.5.100:8765
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

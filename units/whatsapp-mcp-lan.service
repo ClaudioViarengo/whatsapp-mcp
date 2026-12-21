@@ -1,0 +1,18 @@
+[Unit]
+Description=WhatsApp MCP HTTPS on the internal network
+Wants=network-online.target whatsapp-mcp-auth.service
+After=network-online.target whatsapp-mcp-auth.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/mcp-server/whatsapp-mcp/lan
+ExecStart=/usr/bin/socat OPENSSL-LISTEN:8765,bind=192.168.5.100,range=192.168.5.0/24,reuseaddr,fork,cert=whatsapp-mcp.crt,key=server.key,verify=0,min-version=TLS1.2 TCP4:127.0.0.1:8766
+Restart=always
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
